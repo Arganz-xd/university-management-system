@@ -1,14 +1,18 @@
 <?php
-require '../controller/functions.php';
+require '../controllers/functions.php'; // panggil file functions.php
 
+// cek ketika tombol login diklik
 if (isset($_POST['login'])) {
     $username = $_POST['username'];
     $password = $_POST['password'];
 
     $result = mysqli_query($conn, "SELECT * FROM users WHERE username = '$username'");
 
+    // cek apakah query $result berhasil atau tidak
     if (mysqli_num_rows($result) === 1) {
-        $row = mysqli_fetch_assoc($result);
+        $row = mysqli_fetch_assoc($result); // ambil hasil query $result, sekaligus mengubahnya menjadi array assosiative
+
+        // cek jika username dan password sama atau tidak seperti yang di database
         if ($username === $row["username"] && $password === $row["password"]) {
             header("Location: index.php");
             exit;
@@ -34,7 +38,7 @@ if (isset($_POST['login'])) {
     <div class="container">
         <h1>Login</h1>
         <?php if (isset($error)): ?>
-            <p style="color: red;">Wrong Username / Password!</p>
+            <p>Wrong Username / Password!</p>
         <?php endif; ?>
         <div class="form-container">
             <form action="" method="post">
@@ -52,6 +56,8 @@ if (isset($_POST['login'])) {
                     </li>
                 </ul>
             </form>
+            <p>or</p>
+            <a href="register.php">Sign Up</a>
         </div>
     </div>
 </body>
